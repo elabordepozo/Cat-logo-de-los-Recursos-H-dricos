@@ -1,0 +1,56 @@
+/* Media Queries adicionales para asegurar comportamiento correcto en todos los dispositivos */
+
+/* Ajustes para tablets pequeñas y dispositivos móviles en modo paisaje */
+@media (min-width: 481px) and (max-width: 768px) {
+    :root {
+        --menu-width: 300px;
+    }
+    
+    /* Mayor espacio para elementos de menú en tablets */
+    .menu > li > a {
+        padding: 14px 20px;
+    }
+}
+
+/* Ajustes específicos para orientación landscape en móviles */
+@media (max-height: 480px) and (orientation: landscape) {
+    .menu {
+        padding-top: 60px;
+    }
+    
+    /* Reducir tamaño de elementos para evitar scroll excesivo */
+    .menu > li > a {
+        padding: 12px 20px;
+    }
+    
+    .submenu li a {
+        padding: 10px 20px;
+    }
+}
+
+/* Ajustes para dispositivos muy pequeños */
+@media (max-width: 320px) {
+    :root {
+        --menu-width: 240px;
+    }
+    
+    .menu > li > a, .submenu li a {
+        font-size: 14px;
+    }
+}
+
+/* Estilos específicos para monitores grandes o alta resolución */
+@media (min-width: 1920px) {
+    .container {
+        max-width: 1400px;
+    }
+}
+
+/* Ajustes para pantallas touch en general */
+@media (hover: none) {
+    /* Optimizaciones para dispositivos táctiles */
+    .menu > li > a, .submenu li a {
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+}

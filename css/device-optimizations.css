@@ -1,0 +1,54 @@
+/* Estilos adicionales específicos para dispositivos */
+
+/* Pantallas de alta densidad (retina) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Ajustes para pantallas retina */
+}
+
+/* Ajustes para cuando una página se añade a la pantalla de inicio */
+@media (display-mode: standalone) {
+    header {
+        padding-top: env(safe-area-inset-top);
+    }
+    
+    .menu {
+        padding-top: calc(70px + env(safe-area-inset-top));
+    }
+    
+    footer {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* Mejoras para pantallas de alta resolución */
+@media (min-width: 2560px) {
+    .container {
+        max-width: 1600px;
+    }
+    
+    /* Incrementar tamaño del menú para pantallas muy grandes */
+    .menu > li > a {
+        padding: 18px 25px;
+        font-size: 1.1em;
+    }
+}
+
+/* Animación sutil para navegación fluida */
+.menu a {
+    transition: all 0.2s ease;
+}
+
+/* Ajuste para impresión */
+@media print {
+    nav {
+        display: none !important;
+    }
+    
+    header {
+        position: static;
+    }
+    
+    main {
+        margin-top: 0;
+    }
+}

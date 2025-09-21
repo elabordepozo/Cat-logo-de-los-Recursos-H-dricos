@@ -1,0 +1,80 @@
+/* Estilos depurados solo para menú de escritorio */
+:root {
+    --menu-transition: 0.3s ease;
+    --submenu-bg: rgba(11, 61, 97, 0.95);
+}
+
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    transition: all var(--menu-transition);
+}
+.menu > li {
+    position: relative;
+}
+.menu > li > a {
+    display: block;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    transition: background-color var(--menu-transition);
+}
+.menu > li:hover > a {
+    background-color: #5cb3ff;
+}
+.has-submenu > a::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    margin-left: 8px;
+    font-size: 0.7em;
+    transition: transform var(--menu-transition);
+}
+.has-submenu > a.active::after {
+    transform: rotate(180deg);
+}
+.submenu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    background-color: var(--submenu-bg);
+    min-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--menu-transition);
+    z-index: 100;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+}
+.submenu li {
+    position: relative;
+}
+.submenu li a {
+    display: block;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    transition: background-color var(--menu-transition);
+}
+.submenu li:hover > a {
+    background-color: #5cb3ff;
+}
+.menu > li:hover > .submenu {
+    opacity: 1;
+    visibility: visible;
+}
+.submenu .submenu {
+    left: 100%;
+    top: 0;
+}
+.submenu li:hover > .submenu {
+    opacity: 1;
+    visibility: visible;
+}
+nav {
+    position: relative;
+    background-color: #0d4c7a;
+}
